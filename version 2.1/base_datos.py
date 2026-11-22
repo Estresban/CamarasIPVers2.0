@@ -188,7 +188,7 @@ def limpiar_eventos_antiguos(dias_retencion=90):
 Recordatorio de conexión en notificaciones.py
 
 Para que cada detección de movimiento se guarde automáticamente en MySQL además de historial.txt, asegúrate de importar registrar_evento_mysql al inicio de notificaciones.py:
-python
+
 from base_datos import registrar_evento_mysql
 
 
@@ -196,7 +196,7 @@ from base_datos import registrar_evento_mysql
 
 
 Y dentro de enviar_alerta_movimiento(imagen_bgr, nombre_camara) (justo después de escribir en historial.txt), lanza el guardado en segundo plano para no retrasar el envío de la foto a Telegram:
-python
+
     threading.Thread(
         target=registrar_evento_mysql,
         args=(nombre_camara, "Movimiento"),
