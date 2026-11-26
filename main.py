@@ -593,7 +593,7 @@ def main():
         return
 
     notificaciones.iniciar_bot_comandos(CAMARAS)
-    watchdog = WatchdogCamaras(CAMARAS, timeout_seg = 8.0, umbral_alerta_seg = 180.0)
+    watchdog = WatchdogCamaras(CAMARAS, timeout_seg = 20.0, umbral_alerta_seg = 180.0)
     watchdog.iniciar()
     mantenimiento = GestorMantenimiento(CAMARAS)
     mantenimiento.iniciar()
