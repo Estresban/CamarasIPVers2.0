@@ -57,16 +57,18 @@ class EscritorVideoH264:
 
         try:
             creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-            pass_fds = (pipe_audio_r,) if (con_audio and pipe_audio_r is not None) else ()
-            self.proceso = subprocess.Popen(
-                cmd,
-                stdin=subprocess.PIPE,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-                pass_fds=pass_fds,
-                close_fds=False if os.name == "nt" else True,
-                creationflags=creationflags,
-            )
+            kwargs_proc = {
+                "stdin": subprocess.PIPE,
+                "stdout": subprocess.DEVNULL,
+                "stderr": subprocess.DEVNULL,
+                "creationflags": creationflags,
+            }
+            if os.name == "nt":
+                kwargs_proc["close_fds"] = False
+            elif con_audio and pipe_audio_r is not None:
+                kwargs_proc["pass_fds"] = (pipe_audio_r,)
+
+            self.proceso = subprocess.Popen(cmd, **kwargs_proc)
         except Exception:
             self.proceso = None
             fourcc = cv2.VideoWriter_fourcc(*"mp4v")
@@ -77,6 +79,7 @@ class EscritorVideoH264:
                     os.close(pipe_audio_r)
                 except OSError:
                     pass
+
 
     def write(self, frame):
         if self.proceso and self.proceso.stdin:

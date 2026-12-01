@@ -42,6 +42,8 @@ def configurar_logs():
 
     logger = logging.getLogger("StiViHome")
     logger.setLevel(logging.INFO)
+    logger.propagate = False  # <-- Evita que el logger raíz vuelva a imprimir en consola
+
 
     if not logger.handlers:
         handler = RotatingFileHandler(
@@ -53,5 +55,7 @@ def configurar_logs():
         handler.setFormatter(formato)
         logger.addHandler(handler)
 
-    sys.stdout = _RedireccionadorPrint(logger, logging.INFO, sys.__stdout__)
-    sys.stderr = _RedireccionadorPrint(logger, logging.ERROR, sys.__stderr__)
+    if not isinstance(sys.stdout, _RedireccionadorPrint):
+        sys.stdout = _RedireccionadorPrint(logger, logging.INFO, sys.__stdout__)
+    if not isinstance(sys.stderr, _RedireccionadorPrint):
+        sys.stderr = _RedireccionadorPrint(logger, logging.ERROR, sys.__stderr__)

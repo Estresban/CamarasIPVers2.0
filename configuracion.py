@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 from config import (
-    RUTA_BASE, DIR_DATOS, cifrar_secreto,
+    RUTA_BASE, DIR_DATOS, cifrar_secreto, descifrar_secreto,
     CONFIG_CAMARAS_RTSP, CONFIG_PATIO, MINUTOS_POR_BLOQUE_VIDEO,
     SENSIBILIDAD_MOVIMIENTO, COOLDOWN_CAPTURA_SEG,
     INTERVALO_FOTOGRAMA_AUTO_SEG, DISPOSITIVO_SALIDA_AUDIO,
@@ -33,8 +33,12 @@ def leer_guardados():
 def iniciar():
     guardados = leer_guardados()
     camaras_guardadas = guardados.get("camaras_rtsp", CONFIG_CAMARAS_RTSP)
+    for c in camaras_guardadas:
+        if "password" in c:
+            c["password"] = descifrar_secreto(c["password"])
     patio_guardado = guardados.get("patio", CONFIG_PATIO)
-
+    if "password" in patio_guardado:
+        patio_guardado["password"] = descifrar_secreto(patio_guardado["password"])
     root = tk.Tk()
     root.title("Configuración - Videovigilancia")
     root.geometry("720x650")
@@ -110,10 +114,16 @@ def iniciar():
             ("usuario", "Usuario", False), ("password", "Contraseña", True),
             ("puerto_rtsp", "Puerto RTSP", False), ("puerto_onvif", "Puerto ONVIF", False),
             ("puerto_netip", "Puerto NetIP", False), ("canal", "Canal", False),
-            ("stream", "Stream", False),
+            ("stream", "Stream", False), ("ruta_rtsp", "Plantilla URL RTSP", False),
         ):
-            entradas[clave] = campo(grupo, etiqueta, cfg.get(clave, ""), secreto)
+            defecto = "/user={usuario}_password={password}_channel={canal}_stream={stream}.sdp" if clave == "ruta_rtsp" else (0 if clave == "stream" else "")
+            ancho_campo = 46 if clave == "ruta_rtsp" else 34
+            val = cfg.get(clave)
+            valor_mostrar = defecto if val in (None, "") else val
+            entradas[clave] = campo(grupo, etiqueta, valor_mostrar, secreto, ancho=ancho_campo)
         campos_camaras.append(entradas)
+
+
 
     grupo_patio = ttk.LabelFrame(contenido, text="Cámara DVRIP - Patio", padding=9)
     grupo_patio.pack(fill="x", pady=6)
@@ -150,7 +160,7 @@ def iniciar():
 
     audio_guardado = guardados.get("dispositivo_salida_audio", DISPOSITIVO_SALIDA_AUDIO)
     entrada_audio = campo(tab_general, "Dispositivo salida audio", audio_guardado, ancho =5)
-    token_guardado = guardados.get("telegram_token", TELEGRAM_TOKEN)
+    token_guardado = descifrar_secreto(guardados.get("telegram_token", TELEGRAM_TOKEN))
     chat_guardado = guardados.get("telegram_chat_id", TELEGRAM_CHAT_ID)
     entrada_token = campo(tab_general, "Token Bot Telegram", token_guardado, ocultar=True, ancho=80)
     entrada_chat = campo(tab_general, "Chat ID Telegram", chat_guardado, ancho=15)
@@ -181,8 +191,8 @@ def iniciar():
     
     entrada_email_rem = campo(tab_correo, "Correo remitente",
                               email_guardado.get("remitente", EMAIL_REMITENTE), ancho=40)
-    entrada_email_pass = campo(tab_correo, "Contraseña aplicación",
-                               email_guardado.get("password", EMAIL_PASSWORD), ocultar=True, ancho=40)
+    entrada_email_pass = campo(tab_correo, "Contraseña aplicación",descifrar_secreto(
+                               email_guardado.get("password", EMAIL_PASSWORD)), ocultar=True, ancho=40)
     entrada_email_dest = campo(tab_correo, "Correo destinatario",
                                email_guardado.get("destinatario", EMAIL_DESTINATARIO), ancho=40)
     entrada_email_smtp = campo(tab_correo, "Servidor SMTP",

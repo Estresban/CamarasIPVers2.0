@@ -11,6 +11,14 @@ import sys
 import threading
 import numpy as np
 
+if sys.stdout is None:
+    sys.stdout = open(os.devnull, "w", encoding="utf-8")
+if sys.stderr is None:
+    sys.stderr = open(os.devnull, "w", encoding="utf-8")
+    
+if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+    os.environ["PATH"] = sys._MEIPASS + os.pathsep + os.environ.get("PATH", "")
+    
 import config
 from config import (
     ALTO_CELDA,
@@ -31,6 +39,8 @@ os.environ["OPENCV_LOG_LEVEL"] = "ERROR"
 # 2. Fuerza que cualquier archivo temporal o log residual se cree dentro de camarasIP
 os.chdir(DIR_DATOS)
 
+import camara_base
+import configuracion
 import cv2
 from camaras import CamaraDVRIP, CamaraRTSP
 import correo_alertas
@@ -149,7 +159,7 @@ TODAS_LAS_FLECHAS = FLECHAS_IZQ + FLECHAS_ARR + FLECHAS_DER + FLECHAS_ABA
 
 def obtener_geometria_mosaico():
     """Devuelve (cols, filas, ancho_celda, alto_celda) para mosaicos de 1, 2 o 4 cámaras."""
-    if vista_ampliada or MODO_MOSAICO == 1:
+    if vista_ampliada or config.MODO_MOSAICO == 1:
         return 1, 1, ANCHO_TOTAL_BASE, ALTO_TOTAL_BASE
     if config.MODO_MOSAICO == 2:
         return 2, 1, ANCHO_TOTAL_BASE // 2, ALTO_TOTAL_BASE
@@ -222,27 +232,34 @@ def controlar_camara(camara, tecla):
 # ---------------------------------------------------------------------
 
 BOTONES_PANEL = [
-    ("ARRIBA",          105,  82, 255, 122, "arriba"),
-    ("IZQUIERDA",        15, 128, 165, 168, "izquierda"),
-    ("DERECHA",         195, 128, 345, 168, "derecha"),
-    ("ABAJO",           105, 174, 255, 214, "abajo"),
-    ("ZOOM  +",          15, 232, 165, 276, "zoom_mas"),
-    ("ZOOM  -",         195, 232, 345, 276, "zoom_menos"),
-    ("DETECCIÓN",        15, 298, 165, 342, "deteccion"),
-    ("GRABACIÓN",       195, 298, 345, 342, "grabacion"),
-    ("CAPTURA AUTO",     15, 354, 165, 398, "captura_auto"),
-    ("FOTO MANUAL",     195, 354, 345, 398, "foto"),
-    ("ESCUCHAR AUDIO",   15, 410, 165, 454, "audio"),
-    ("MICRÓFONO",       195, 410, 345, 454, "micro"),
-    ("LUZ BLANCA",       15, 478, 125, 522, "luz_blanca"),
-    ("INFRARROJOS",     132, 478, 232, 522, "luz_ir"),
-    ("LUZ AUTO",        240, 478, 345, 522, "luz_auto"),
+    ("ARRIBA",          105,  76, 255, 110, "arriba"),
+    ("IZQUIERDA",        15, 114, 165, 148, "izquierda"),
+    ("DERECHA",         195, 114, 345, 148, "derecha"),
+    ("ABAJO",           105, 152, 255, 186, "abajo"),
+    ("ZOOM  +",          15, 194, 165, 230, "zoom_mas"),
+    ("ZOOM  -",         195, 194, 345, 230, "zoom_menos"),
+    ("PRESET 1",         15, 238, 120, 272, "preset_1"),
+    ("PRESET 2",        127, 238, 232, 272, "preset_2"),
+    ("PRESET 3",        240, 238, 345, 272, "preset_3"),
+    ("GUARDAR 1",        15, 276, 120, 308, "guardar_1"),
+    ("GUARDAR 2",       127, 276, 232, 308, "guardar_2"),
+    ("GUARDAR 3",       240, 276, 345, 308, "guardar_3"),
+    ("DETECCIÓN",        15, 318, 165, 356, "deteccion"),
+    ("GRABACIÓN",       195, 318, 345, 356, "grabacion"),
+    ("CAPTURA AUTO",     15, 362, 165, 400, "captura_auto"),
+    ("FOTO MANUAL",     195, 362, 345, 400, "foto"),
+    ("ESCUCHAR AUDIO",   15, 406, 165, 444, "audio"),
+    ("MICRÓFONO",       195, 406, 345, 444, "micro"),
+    ("LUZ BLANCA",       15, 452, 120, 490, "luz_blanca"),
+    ("INFRARROJOS",     127, 452, 232, 490, "luz_ir"),
+    ("LUZ AUTO",        240, 452, 345, 490, "luz_auto"),
     ("ALERTAS MOVIL",    15, 555, 125, 605, "alertas"),
     ("ALERTAS EMAIL",   132, 555, 232, 605, "alertas_email"),
     ("CONFIGURACION",   240, 555, 345, 605, "configuracion"),
     ("GRAB MOVIMIENTO",  15, 614, 345, 650, "grab_mov"),
     ("CERRAR",           15, 660, 345, 710, "salir"),
 ]
+
 
 
 def dibujar_icono(panel, accion, cx, cy, activo):
@@ -335,6 +352,16 @@ def dibujar_icono(panel, accion, cx, cy, activo):
     elif accion == "grab_mov":
         cv2.circle(panel, (cx, cy), 7, blanco, -1 if activo else 2, cv2.LINE_AA)
         cv2.circle(panel, (cx, cy), 10, blanco, 1, cv2.LINE_AA)
+        
+    elif accion.startswith("preset_"):
+        cv2.circle(panel, (cx, cy - 2), 5, blanco, 2, cv2.LINE_AA)
+        pts = np.array([[cx - 4, cy + 1], [cx + 4, cy + 1], [cx, cy + 9]])
+        cv2.fillPoly(panel, [pts], blanco, cv2.LINE_AA)
+
+    elif accion.startswith("guardar_"):
+        cv2.rectangle(panel, (cx - 7, cy - 7), (cx + 7, cy + 7), blanco, 2, cv2.LINE_AA)
+        cv2.rectangle(panel, (cx - 3, cy - 7), (cx + 3, cy - 2), blanco, -1, cv2.LINE_AA)
+
 
     elif accion == "salir":
         cv2.line(panel, (cx - 7, cy - 7), (cx + 7, cy + 7), blanco, 2, cv2.LINE_AA)
@@ -420,7 +447,13 @@ def dibujar_panel(indice_activo, camaras, mantenimiento=None):
         "alertas_email": "EMAIL",
         "configuracion": "AJUSTES",
         "grab_mov": "GRAB MOV (PRE-BUFFER)",
-    }
+        "preset_1": "P1",
+        "preset_2": "P2",
+        "preset_3": "P3",
+        "guardar_1": "G1",
+        "guardar_2": "G2",
+        "guardar_3": "G3",
+        }
 
     mx, my = raton_panel
     radio_esquina = 10
@@ -436,6 +469,11 @@ def dibujar_panel(indice_activo, camaras, mantenimiento=None):
             color = (45, 50, 175)
         elif accion.startswith("luz_") and not activo:
             color = (68, 82, 62)
+            
+        elif accion.startswith("preset_"):
+            color = (115, 85, 50)
+        elif accion.startswith("guardar_"):
+            color = (70, 75, 95)
 
         if encima:
             color = tuple(min(255, c + 30) for c in color)
@@ -516,6 +554,12 @@ def ejecutar_accion_panel(accion, camaras):
         "luz_ir": lambda: camara.cambiar_luz_led("IR"),
         "luz_auto": lambda: camara.cambiar_luz_led("AUTO"),
         "grab_mov": camara.alternar_grab_movimiento,
+        "preset_1": lambda: camara.ir_a_preset(1),
+        "preset_2": lambda: camara.ir_a_preset(2),
+        "preset_3": lambda: camara.ir_a_preset(3),
+        "guardar_1": lambda: camara.guardar_preset(1),
+        "guardar_2": lambda: camara.guardar_preset(2),
+        "guardar_3": lambda: camara.guardar_preset(3),
     }
     try:
         funcion = acciones.get(accion)
@@ -543,7 +587,7 @@ def al_hacer_clic_camaras(evento, x, y, camaras):
             vista_ampliada = True
         return
 
-    if evento == cv2.EVENT_LBUTTONDOWN and not vista_ampliada and MODO_MOSAICO > 1:
+    if evento == cv2.EVENT_LBUTTONDOWN and not vista_ampliada and config.MODO_MOSAICO > 1:
         cols, _filas, w_celda, h_celda = obtener_geometria_mosaico()
         indice = (y // h_celda) * cols + (x // w_celda)
         if indice < len(camaras):
@@ -625,15 +669,21 @@ def main():
 
     cv2.setMouseCallback(VENTANA, gestionar_raton, CAMARAS)
 
-    print("\n========== CONTROLES ==========")
+    print("\n================ CONTROLES ================")
     print("Panel lateral: clic en los botones")
-    print("Ratón: seleccionar cámara (doble clic amplía)")
-    print("Flechas / WASD: mover PTZ | +/-: zoom")
+    print("Ratón: clic selecciona | doble clic amplía")
+    print("TAB: cambiar a la siguiente cámara")
+    print("Flechas / WASD: mover PTZ")
+    print("+ / -  o  Z / X: zoom digital")
+    print("4 / 5 / 6: ir a Preset 1, 2, 3")
+    print("7 / 8 / 9: guardar posición en Preset 1, 2, 3")
     print("M: detección | R: grabación | F: captura auto")
-    print("Espacio: foto | V: audio | T: micrófono")
-    print("1/2/3: luz blanca / IR / auto")
-    print("Q / ESC: salir")
-    print("===============================\n")
+    print("Espacio: foto manual | V: audio | T: micrófono")
+    print("1 (L): luz blanca | 2 (I): IR | 3 (O): luz auto")
+    print("N: alertas Telegram | E: alertas Email")
+    print("ENTER: ampliar/restaurar | Q / ESC: salir")
+    print("===========================================\n")
+
 
     try:
         while not salir_panel:
@@ -676,14 +726,13 @@ def main():
         cerrar_camaras(CAMARAS)
 
 
-if __name__ == "__main__":
-    main()
+'''if __name__ == "__main__":
+    main()'''
     
 # compilar .exe, añaderemos estas dos líneas para que reconozca el argumento --config
-
-'''if __name__ == "__main__":
+if __name__ == "__main__":
     if "--config" in sys.argv:
         import configuracion
         configuracion.iniciar()
     else:
-        main()'''
+        main()

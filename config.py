@@ -22,23 +22,21 @@ RUTA_CLAVE_MAESTRA = os.path.join(DIR_DATOS, ".secret.key")
 
 
 def _obtener_clave_maestra():
-    """Obtiene o genera una clave única vinculada a esta máquina (Windows/Linux)."""
+    """Obtiene o genera una clave única en esta máquina."""
     os.makedirs(DIR_DATOS, exist_ok=True)
     if not os.path.exists(RUTA_CLAVE_MAESTRA):
-        semilla = os.urandom(32) + str(uuid.getnode()).encode("utf-8")
-        clave = hashlib.sha256(semilla).digest()
+        clave = hashlib.sha256(os.urandom(32)).digest()
         with open(RUTA_CLAVE_MAESTRA, "wb") as f:
             f.write(clave)
         try:
-            os.chmod(RUTA_CLAVE_MAESTRA, 0o600)  # Solo lectura/escritura para el propietario en Linux
+            os.chmod(RUTA_CLAVE_MAESTRA, 0o600)
         except OSError:
             pass
     else:
         with open(RUTA_CLAVE_MAESTRA, "rb") as f:
             clave = f.read()
-    # Vinculamos también al hardware actual para impedir copiar config.json a otro PC sin la clave
-    huella_hw = str(uuid.getnode()).encode("utf-8")
-    return hashlib.sha256(clave + huella_hw).digest()
+    return clave
+
 
 
 def cifrar_secreto(texto):
@@ -158,32 +156,6 @@ EMAIL_SMTP_PUERTO = 465
 
 # Tiempo mínimo entre correos por cámara
 EMAIL_INTERVALO_ALERTAS = 60
-
-
-# ==============================================================================
-# PARÁMETROS DE INTERFAZ, GRABACIÓN Y DETECCIÓN
-# ==============================================================================
-
-
-ANCHO_CELDA = 640
-ALTO_CELDA = 360
-ALTO_LENTE_DVRIP = ALTO_CELDA // 2
-ANCHO_TOTAL_BASE = ANCHO_CELDA * 2
-ALTO_TOTAL_BASE = ALTO_CELDA * 2
-
-DISPOSITIVO_SALIDA_AUDIO = 3
-
-
-MINUTOS_POR_BLOQUE_VIDEO = 10
-SENSIBILIDAD_MOVIMIENTO = 1200
-COOLDOWN_CAPTURA_SEG = 5
-INTERVALO_FOTOGRAMA_AUTO_SEG = 10
-
-MODO_MOSAICO = 4  # 1 = 1x1 (1 cámara), 2 = 1x2 (2 cámaras), 4 = 2x2 (4 cámaras)
-
-_nombre_grabaciones = "grabaciones"
-_nombre_movimiento = "capturas_movimiento"
-_nombre_fotogramas = "capturas_fotogramas"
 
 
 # ==============================================================================

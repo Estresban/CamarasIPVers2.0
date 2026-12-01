@@ -1,0 +1,326 @@
+where.exe ffmpeg
+C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe
+where.exe ffplay
+C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffplay.exe
+
+pip list
+Package                   Version
+------------------------- ----------
+altgraph                  0.17.5
+attrs                     26.1.0
+blinker                   1.9.0
+certifi                   2026.10.23
+cffi                      2.1.1
+charset-normalizer        3.5.2
+click                     8.5.1
+colorama                  0.4.6
+coverage                  7.17.3
+Flask                     3.1.3
+idna                      3.20
+iniconfig                 2.3.1
+isodate                   0.7.2
+itsdangerous              2.2.0
+Jinja2                    3.1.6
+lxml                      6.1.3
+MarkupSafe                3.0.4
+mysql-connector-python    26.10.0
+numpy                     2.5.5
+onvif_zeep                0.2.12
+opencv-python             5.1.0.95
+packaging                 26.3
+pefile                    2024.8.26
+pip                       26.3
+platformdirs              4.14.7
+pluggy                    1.7.0
+pycparser                 3.12
+Pygments                  2.21.0
+pyinstaller               6.22.3
+pyinstaller-hooks-contrib 2026.10
+pytest                    9.2.0
+pytest-cov                7.1.0
+pywin32-ctypes            0.2.3
+requests                  2.34.2
+requests-file             3.0.1
+requests-toolbelt         1.0.0
+scapy                     2.8.0
+setuptools                84.2.1
+sounddevice               0.5.6
+urllib3                   2.8.0
+Werkzeug                  3.1.9
+zeep                      4.3.3
+
+
+
+
+
+
+
+
+
+pyinstaller --onedir --name "StiViHome_CCTV" `
+>>   --add-binary "C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe;." `
+>>   --add-binary "C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffplay.exe;." `
+>>   --hidden-import=configuracion `
+>>   --hidden-import=dvrip `
+>>   --hidden-import=onvif `
+>>   --hidden-import=zeep `
+>>   --hidden-import=sounddevice `
+>>   --hidden-import=tkinter `
+>>   --collect-all=onvif `
+>>   --collect-all=zeep `
+>>   main.py
+
+
+
+
+
+
+147 DEPRECATION: Running PyInstaller as admin is not necessary nor sensible. Run PyInstaller from a non-administrator terminal. PyInstaller 7.0 will block this.
+519 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+520 INFO: Python: 3.15.0
+590 INFO: Platform: Windows-11-10.0.26300-SP0
+590 INFO: Python environment: C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\.venv
+592 INFO: wrote C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\StiViHome_CCTV.spec
+4194 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Scripts\\pyinstaller.exe',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64\\python315.zip',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64\\DLLs',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64',
+ 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv',
+ 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0']
+5211 INFO: Appending 'binaries' from .spec
+5212 INFO: Appending 'datas' from .spec
+5217 INFO: checking Analysis
+5273 INFO: Building because C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\main.py changed
+5274 INFO: Looking for Python shared library...
+5274 INFO: Using Python shared library: C:\Users\vicar.PORTATIL\AppData\Local\Python\pythoncore-3.15-64\python315.dll
+5274 INFO: Running Analysis Analysis-00.toc
+5274 INFO: Target bytecode optimization level: 0
+5275 INFO: Initializing module dependency graph...
+5278 INFO: Initializing module graph hook caches...
+5311 INFO: Analyzing modules for base_library.zip ...
+8153 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+8394 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+13580 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+13628 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14275 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16292 INFO: Caching module dependency graph...
+16385 INFO: Analyzing C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\main.py
+16507 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+17330 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17339 INFO: SetuptoolsInfo: initializing cached setuptools info...
+20062 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+20161 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+20173 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21042 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21130 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+23372 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+26957 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+27786 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29027 INFO: Processing standard module hook 'hook-sounddevice.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29516 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+29520 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+30193 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+30421 INFO: Processing standard module hook 'hook-zeep.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30739 INFO: Processing standard module hook 'hook-urllib3.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+30968 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30970 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+30988 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+31024 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+31093 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+31095 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+31125 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+31127 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+31415 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+31462 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+32061 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+32064 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+33265 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+33267 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+34674 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+34676 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+35609 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35846 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+36630 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+37398 INFO: Processing pre-safe-import-module hook 'hook-platformdirs.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+37449 INFO: Processing standard module hook 'hook-platformdirs.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+37674 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+38447 INFO: Analyzing hidden import 'onvif.cli'
+38462 INFO: Analyzing hidden import 'zeep.__main__'
+38714 INFO: Processing module hooks (post-graph stage)...
+39207 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+39508 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+39511 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+39525 INFO: Performing binary vs. data reclassification (109 entries)
+39581 INFO: Looking for ctypes DLLs
+39692 INFO: Analyzing run-time hooks ...
+39698 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39708 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39713 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39719 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39724 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+39757 INFO: Creating base_library.zip...
+39800 INFO: Looking for dynamic libraries
+43310 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+43310 INFO: Extra DLL search directories (PATH): ['C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+44759 INFO: Warnings written to C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\warn-StiViHome_CCTV.txt
+44911 INFO: Graph cross-reference written to C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\xref-StiViHome_CCTV.html
+45006 INFO: checking PYZ
+45075 INFO: checking PKG
+45096 INFO: Building because C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\main.py changed
+45096 INFO: Building PKG (CArchive) StiViHome_CCTV.pkg
+45164 INFO: Building PKG (CArchive) StiViHome_CCTV.pkg completed successfully.
+45167 INFO: Bootloader C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\run.exe
+45167 INFO: checking EXE
+45192 INFO: Rebuilding EXE-00.toc because pkg is more recent
+45192 INFO: Building EXE from EXE-00.toc
+45195 INFO: Copying bootloader EXE to C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\StiViHome_CCTV.exe
+45323 INFO: Copying icon to EXE
+45410 INFO: Copying 0 resources to EXE
+45410 INFO: Embedding manifest in EXE
+45489 INFO: Appending PKG archive to EXE
+45616 INFO: Fixing EXE headers
+46084 INFO: Building EXE from EXE-00.toc completed successfully.
+46090 INFO: checking COLLECT
+WARNING: The output directory "C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\dist\StiViHome_CCTV" and ALL ITS CONTENTS will be REMOVED! Continue? (y/N)y
+On your own risk, you can use the option `--noconfirm` to get rid of this question.
+70099 INFO: Removing dir C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\dist\StiViHome_CCTV
+70397 INFO: Building COLLECT COLLECT-00.toc
+72845 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+72863 INFO: Build complete! The results are available in: C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\dist
+
+
+
+
+
+pyinstaller --noconsole --onedir --name "StiViHome_CCTV" --add-binary "C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe;." --add-binary "C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffplay.exe;." --hidden-import=configuracion --hidden-import=dvrip --hidden-import=onvif --hidden-import=zeep --hidden-import=sounddevice --hidden-import=tkinter --collect-all=onvif --collect-all=zeep main.py
+
+
+
+(.venv) PS C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0> taskkill /F /IM StiViHome_CCTV.exe /T 2>$null
+(.venv) PS C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0> taskkill /F /IM ffmpeg.exe /T 2>$null
+CORRECTO: el proceso con PID 6412 (proceso secundario de PID 312)
+ha sido terminado.
+CORRECTO: el proceso con PID 312 (proceso secundario de PID 4608)
+ha sido terminado.
+(.venv) PS C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0> taskkill /F /IM ffplay.exe /T 2>$null
+(.venv) PS C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0> Remove-Item -Recurse -Force .\dist, .\build -ErrorAction SilentlyContinue
+(.venv) PS C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0> pyinstaller --noconsole --onedir --name "StiViHome_CCTV" --add-binary "C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffmpeg.exe;." --add-binary "C:\Users\vicar.PORTATIL\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-9.0.2-full_build\bin\ffplay.exe;." --hidden-import=configuracion --hidden-import=dvrip --hidden-import=onvif --hidden-import=zeep --hidden-import=sounddevice --hidden-import=tkinter --collect-all=onvif --collect-all=zeep main.py
+126 DEPRECATION: Running PyInstaller as admin is not necessary nor sensible. Run PyInstaller from a non-administrator terminal. PyInstaller 7.0 will block this.
+443 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.10
+444 INFO: Python: 3.15.0
+496 INFO: Platform: Windows-11-10.0.26300-SP0
+496 INFO: Python environment: C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\.venv
+498 INFO: wrote C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\StiViHome_CCTV.spec
+5287 INFO: Module search paths (PYTHONPATH):
+['C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Scripts\\pyinstaller.exe',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64\\python315.zip',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64\\DLLs',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64\\Lib',
+ 'C:\\Users\\vicar.PORTATIL\\AppData\\Local\\Python\\pythoncore-3.15-64',
+ 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv',
+ 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages',
+ 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0']
+6406 INFO: Appending 'binaries' from .spec
+6407 INFO: Appending 'datas' from .spec
+6412 INFO: checking Analysis
+6412 INFO: Building Analysis because Analysis-00.toc is non existent
+6413 INFO: Looking for Python shared library...
+6413 INFO: Using Python shared library: C:\Users\vicar.PORTATIL\AppData\Local\Python\pythoncore-3.15-64\python315.dll
+6413 INFO: Running Analysis Analysis-00.toc
+6413 INFO: Target bytecode optimization level: 0
+6414 INFO: Initializing module dependency graph...
+6418 INFO: Initializing module graph hook caches...
+6449 INFO: Analyzing modules for base_library.zip ...
+9186 INFO: Processing standard module hook 'hook-encodings.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11357 INFO: Processing standard module hook 'hook-math.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14788 INFO: Processing standard module hook 'hook-difflib.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14815 INFO: Processing standard module hook 'hook-heapq.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15093 INFO: Processing standard module hook 'hook-pickle.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16956 INFO: Caching module dependency graph...
+17040 INFO: Analyzing C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\main.py
+17142 INFO: Processing standard module hook 'hook-numpy.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+17812 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17816 INFO: SetuptoolsInfo: initializing cached setuptools info...
+19777 INFO: Processing standard module hook 'hook-platform.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+19865 INFO: Processing standard module hook 'hook-sysconfig.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+19876 INFO: Processing standard module hook 'hook-_ctypes.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+20517 INFO: Processing standard module hook 'hook-webbrowser.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+20584 INFO: Processing standard module hook 'hook-xml.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+22711 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+26217 INFO: Processing standard module hook 'hook-charset_normalizer.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+26988 INFO: Processing standard module hook 'hook-cv2.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28145 INFO: Processing standard module hook 'hook-sounddevice.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+28468 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_find_module_path'
+28473 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+29130 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+29350 INFO: Processing standard module hook 'hook-zeep.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29667 INFO: Processing standard module hook 'hook-urllib3.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+29896 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+29898 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.backports'!
+29912 INFO: Processing standard module hook 'hook-setuptools.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+29947 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30018 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30020 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 'setuptools._vendor.jaraco'!
+30045 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30047 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.more_itertools'!
+30341 INFO: Processing standard module hook 'hook-_osx_support.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+30389 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+30977 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+30980 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+32123 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+32126 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.tomli'!
+33452 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+33455 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 'setuptools._vendor.wheel'!
+34352 INFO: Processing standard module hook 'hook-certifi.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+34581 INFO: Processing standard module hook 'hook-lxml.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+35342 INFO: Processing standard module hook 'hook-lxml.etree.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+36077 INFO: Processing pre-safe-import-module hook 'hook-platformdirs.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+36123 INFO: Processing standard module hook 'hook-platformdirs.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+36357 INFO: Processing standard module hook 'hook-sqlite3.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+37093 INFO: Analyzing hidden import 'onvif.cli'
+37106 INFO: Analyzing hidden import 'zeep.__main__'
+37352 INFO: Processing module hooks (post-graph stage)...
+37846 INFO: Processing standard module hook 'hook-lxml.isoschematron.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38153 INFO: Processing standard module hook 'hook-_tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+38156 INFO: Processing standard module hook 'hook-lxml.objectify.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+38173 INFO: Performing binary vs. data reclassification (109 entries)
+38227 INFO: Looking for ctypes DLLs
+38422 INFO: Analyzing run-time hooks ...
+38448 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+38479 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+38485 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+38492 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+38497 INFO: Including run-time hook 'pyi_rth__tkinter.py' from 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+38547 INFO: Creating base_library.zip...
+38588 INFO: Looking for dynamic libraries
+41211 INFO: Extra DLL search directories (AddDllDirectory): ['C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\numpy.libs', 'C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+41211 INFO: Extra DLL search directories (PATH): ['C:\\Users\\vicar.PORTATIL\\Documents\\CamarasIPVers2.0\\.venv\\Lib\\site-packages\\cv2\\../../x64/vc17/bin']
+42271 INFO: Warnings written to C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\warn-StiViHome_CCTV.txt
+42491 INFO: Graph cross-reference written to C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\xref-StiViHome_CCTV.html
+42630 INFO: checking PYZ
+42631 INFO: Building PYZ because PYZ-00.toc is non existent
+42631 INFO: Building PYZ (ZlibArchive) C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\PYZ-00.pyz
+43523 INFO: Building PYZ (ZlibArchive) C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\PYZ-00.pyz completed successfully.
+43629 INFO: checking PKG
+43647 INFO: Building PKG because PKG-00.toc is non existent
+43659 INFO: Building PKG (CArchive) StiViHome_CCTV.pkg
+43803 INFO: Building PKG (CArchive) StiViHome_CCTV.pkg completed successfully.
+43819 INFO: Bootloader C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+43825 INFO: checking EXE
+43825 INFO: Building EXE because EXE-00.toc is non existent
+43830 INFO: Building EXE from EXE-00.toc
+43830 INFO: Copying bootloader EXE to C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\build\StiViHome_CCTV\StiViHome_CCTV.exe
+43946 INFO: Copying icon to EXE
+44031 INFO: Copying 0 resources to EXE
+44031 INFO: Embedding manifest in EXE
+44112 INFO: Appending PKG archive to EXE
+44239 INFO: Fixing EXE headers
+45150 INFO: Building EXE from EXE-00.toc completed successfully.
+45222 INFO: checking COLLECT
+45242 INFO: Building COLLECT because COLLECT-00.toc is non existent
+45291 INFO: Building COLLECT COLLECT-00.toc
+48326 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+48338 INFO: Build complete! The results are available in: C:\Users\vicar.PORTATIL\Documents\CamarasIPVers2.0\dist

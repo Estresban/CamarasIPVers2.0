@@ -13,6 +13,10 @@ from dvrip import DVRIPCam
 import numpy as np
 from onvif import ONVIFCamera
 import sounddevice as sd
+import sys
+
+
+
 
 from camara_base import CamaraBase
 from config import (
@@ -31,11 +35,21 @@ class CamaraRTSP(CamaraBase):
 
     def __init__(self, cfg, indice):
         super().__init__(cfg, indice)
-        self.url = (
-            f"rtsp://{cfg['ip']}:{cfg['puerto_rtsp']}/user={cfg['usuario']}_"
-            f"password={cfg['password']}_channel={cfg['canal']}_"
-            f"stream={cfg['stream']}.sdp"
+        ruta = cfg.get("ruta_rtsp") or "/user={usuario}_password={password}_channel={canal}_stream={stream}.sdp"
+        ruta_formateada = ruta.format(
+            usuario=cfg["usuario"],
+            password=cfg["password"],
+            canal=cfg["canal"],
+            stream=cfg["stream"],
         )
+        if not ruta_formateada.startswith("/"):
+            ruta_formateada = "/" + ruta_formateada
+
+        if "user=" in ruta_formateada:
+            self.url = f"rtsp://{cfg['ip']}:{cfg['puerto_rtsp']}{ruta_formateada}"
+        else:
+            self.url = f"rtsp://{cfg['usuario']}:{cfg['password']}@{cfg['ip']}:{cfg['puerto_rtsp']}{ruta_formateada}"
+
         self.proceso_ffplay = None
         self.forzar_reinicio_stream = False
         self.ptz = None
@@ -47,15 +61,31 @@ class CamaraRTSP(CamaraBase):
         
         
     def _conectar_onvif(self):
-        try:
-            cam = ONVIFCamera(self.cfg["ip"], self.cfg["puerto_onvif"], self.cfg["usuario"], self.cfg["password"])
-            media = cam.create_media_service()
-            self.ptz = cam.create_ptz_service()
-            perfiles = media.GetProfiles()
-            if perfiles:
-                self.media_profile = perfiles[0]
-        except Exception as e:
-            print(f"[{self.nombre}] ONVIF no disponible: {e}")
+        kwargs = {}
+        if getattr(sys, "frozen", False) and hasattr(sys, "_MEIPASS"):
+            kwargs["wsdl_dir"] = os.path.join(sys._MEIPASS, "wsdl")
+
+        while not self.detener and (not self.ptz or not self.media_profile):
+            try:
+                cam = ONVIFCamera(
+                    self.cfg["ip"],
+                    self.cfg["puerto_onvif"],
+                    self.cfg["usuario"],
+                    self.cfg["password"],
+                    **kwargs,
+                )
+                media = cam.create_media_service()
+                self.ptz = cam.create_ptz_service()
+                perfiles = media.GetProfiles()
+                if perfiles:
+                    self.media_profile = perfiles[0]
+                    print(f"[{self.nombre}] ONVIF PTZ conectado.")
+                    break
+            except Exception as e:
+                print(f"[{self.nombre}] Reintentando ONVIF en 10s ({e})...")
+                time.sleep(10)
+
+
 
     def mover_ptz(self, pan=0.0, tilt=0.0, zoom=0.0):
         if not self.ptz or not self.media_profile:
@@ -160,10 +190,17 @@ class CamaraRTSP(CamaraBase):
         self.escuchando_audio = not self.escuchando_audio
         if self.escuchando_audio:
             cmd = ["ffplay", "-nodisp", "-vn", "-rtsp_transport", "tcp", "-fflags", "nobuffer", "-flags", "low_delay", self.url]
-            self.proceso_ffplay = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+            self.proceso_ffplay = subprocess.Popen(
+                cmd,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                creationflags=creationflags,
+            )
         elif self.proceso_ffplay:
             self.proceso_ffplay.terminate()
             self.proceso_ffplay = None
+
 
     def forzar_reconexion(self):
         self.conectada = False
@@ -239,7 +276,8 @@ class CamaraDVRIP(CamaraBase):
                     "-f", "rawvideo", "-pix_fmt", "bgr24", "pipe:1",
                 ]
                 log = open(f"ffmpeg_patio_lente_{canal}.log", "w")
-                proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, bufsize=0)
+                creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+                proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=log, bufsize=0, creationflags=creationflags)
                 self.procesos[canal] = proc
                 self.logs[canal] = log
 
@@ -256,19 +294,35 @@ class CamaraDVRIP(CamaraBase):
         while not self.detener:
             cam = self.camaras_dvrip.get(canal)
             if not cam:
-                break
+                time.sleep(1)
+                continue
+
             try:
                 cam.start_monitor(self._crear_callback(canal), None, channel=canal)
-            except Exception:
-                if not self.detener:
-                    time.sleep(2)
-                    try:
-                        cam.close()
-                    except Exception:
-                        pass
-                    nueva = DVRIPCam(self.cfg["ip"], user=self.cfg["usuario"], password=self.cfg["password"])
-                    if nueva.login():
-                        self.camaras_dvrip[canal] = nueva
+            except Exception as e:
+                if self.detener:
+                    break
+                print(f"[{self.nombre}] Monitor canal {canal} caído ({e}). Reconectando...")
+                try:
+                    cam.close()
+                except Exception:
+                    pass
+
+                while not self.detener:
+                    time.sleep(5)
+                    with self.lock_red:
+                        try:
+                            nueva = DVRIPCam(
+                                self.cfg["ip"],
+                                user=self.cfg["usuario"],
+                                password=self.cfg["password"],
+                            )
+                            if nueva.login():
+                                self.camaras_dvrip[canal] = nueva
+                                print(f"[{self.nombre}] Canal {canal} reconectado.")
+                                break
+                        except Exception as err:
+                            print(f"[{self.nombre}] Reintento fallido canal {canal}: {err}")
 
     def _crear_callback(self, canal):
         def callback(frame, meta, _user):
@@ -283,16 +337,16 @@ class CamaraDVRIP(CamaraBase):
                         pass
                 q.put_nowait(bytes(frame))
             elif meta.get("type") == "g711a" and canal == 0:
-              if self.escuchando_audio or self.grabando or self.grabador_eventos.grabando_ahora:
-                  pcm = alaw_a_pcm(frame)
-                  self._procesar_nuevo_audio(pcm)
-                  if self.escuchando_audio:
-                      if self.cola_audio.full():
-                          try:
-                              self.cola_audio.get_nowait()
-                          except queue.Empty:
-                              pass
-                      self.cola_audio.put_nowait(pcm)
+                if self.escuchando_audio or self.grabando or self.grabador_eventos.grabando_ahora:
+                    pcm = alaw_a_pcm(frame)
+                    self._procesar_nuevo_audio(pcm)
+                    if self.escuchando_audio:
+                        if self.cola_audio.full():
+                            try:
+                                self.cola_audio.get_nowait()
+                            except queue.Empty:
+                                pass
+                        self.cola_audio.put_nowait(pcm)
         return callback
 
     def _alimentar_ffmpeg(self, canal):
@@ -327,11 +381,9 @@ class CamaraDVRIP(CamaraBase):
                     sup, inf = self.ultima_lente.get(1), self.ultima_lente.get(0)
                     if sup is not None and inf is not None:
                         combinado = np.vstack((sup, inf)).astype(np.uint8, copy=False)
-                if combinado is not None:       
-                    # Se procesa en el hilo decodificador, nunca en la UI
+                if combinado is not None:
                     self._procesar_nuevo_fotograma(combinado)
-   
-                        
+
     def mover_ptz(self, pan=0.0, tilt=0.0, zoom=0.0):
         direcciones = {
             (0, 1, 0): "DirectionUp",
@@ -343,58 +395,81 @@ class CamaraDVRIP(CamaraBase):
         }
         clave = (int(np.sign(pan)), int(np.sign(tilt)), int(np.sign(zoom)))
         direccion = direcciones.get(clave)
-        if not direccion or not self.cam_control:
+        if not direccion:
             return
 
-        def _ejecutar():
-            if not self.lock_red.acquire(blocking=False):
-                return
-            try:
-                for preset in (65535, -1):
-                    params = {
-                        "AUX": {"Number": 0, "Status": "On"},
-                        "Channel": 0,
-                        "MenuOpts": "Enter",
-                        "POINT": {"bottom": 0, "left": 0, "right": 0, "top": 0},
-                        "Pattern": "SetBegin",
-                        "Preset": preset,
-                        "Step": 4,
-                        "Tour": 0,
-                    }
-                    self.cam_control.set_command(
-                        "OPPTZControl", {"Command": direccion, "Parameter": params}
-                    )
-                    if preset == 65535:
-                        time.sleep(0.35)
-            except Exception as e:
-                print(f"[{self.nombre}] Error PTZ DVRIP: {e}")
-            finally:
-                self.lock_red.release()
-
-        threading.Thread(target=_ejecutar, daemon=True).start()
-        
-        
-    def _comando_preset_dvrip(self, comando, numero):
-        if not self.cam_control:
-            return
-
-        def _ejecutar():
-            if not self.lock_red.acquire(blocking=False):
-                return
-            try:
+        def _enviar_comando(cam_obj):
+            for preset in (65535, -1):
                 params = {
                     "AUX": {"Number": 0, "Status": "On"},
                     "Channel": 0,
                     "MenuOpts": "Enter",
                     "POINT": {"bottom": 0, "left": 0, "right": 0, "top": 0},
                     "Pattern": "SetBegin",
-                    "Preset": int(numero),
+                    "Preset": preset,
                     "Step": 4,
                     "Tour": 0,
                 }
-                self.cam_control.set_command(
-                    "OPPTZControl", {"Command": comando, "Parameter": params}
-                )
+                cam_obj.set_command("OPPTZControl", {"Command": direccion, "Parameter": params})
+                if preset == 65535:
+                    time.sleep(0.35)
+
+        def _ejecutar():
+            if not self.lock_red.acquire(blocking=False):
+                return
+            try:
+                if not self.cam_control:
+                    self.cam_control = DVRIPCam(self.cfg["ip"], user=self.cfg["usuario"], password=self.cfg["password"])
+                    self.cam_control.login()
+                try:
+                    _enviar_comando(self.cam_control)
+                except Exception:
+                    # Si la sesión caducó por inactividad, reconectamos y reintentamos
+                    try:
+                        self.cam_control.close()
+                    except Exception:
+                        pass
+                    self.cam_control = DVRIPCam(self.cfg["ip"], user=self.cfg["usuario"], password=self.cfg["password"])
+                    if self.cam_control.login():
+                        _enviar_comando(self.cam_control)
+            except Exception as e:
+                print(f"[{self.nombre}] Error PTZ DVRIP: {e}")
+            finally:
+                self.lock_red.release()
+
+        threading.Thread(target=_ejecutar, daemon=True).start()
+
+    def _comando_preset_dvrip(self, comando, numero):
+        def _enviar_preset(cam_obj):
+            params = {
+                "AUX": {"Number": 0, "Status": "On"},
+                "Channel": 0,
+                "MenuOpts": "Enter",
+                "POINT": {"bottom": 0, "left": 0, "right": 0, "top": 0},
+                "Pattern": "SetBegin",
+                "Preset": int(numero),
+                "Step": 4,
+                "Tour": 0,
+            }
+            cam_obj.set_command("OPPTZControl", {"Command": comando, "Parameter": params})
+
+        def _ejecutar():
+            if not self.lock_red.acquire(blocking=False):
+                return
+            try:
+                if not self.cam_control:
+                    self.cam_control = DVRIPCam(self.cfg["ip"], user=self.cfg["usuario"], password=self.cfg["password"])
+                    self.cam_control.login()
+                try:
+                    _enviar_preset(self.cam_control)
+                except Exception:
+                    try:
+                        self.cam_control.close()
+                    except Exception:
+                        pass
+                    self.cam_control = DVRIPCam(self.cfg["ip"], user=self.cfg["usuario"], password=self.cfg["password"])
+                    if self.cam_control.login():
+                        _enviar_preset(self.cam_control)
                 print(f"[{self.nombre}] {comando} -> Preset {numero} (DVRIP)")
             except Exception as e:
                 print(f"[{self.nombre}] Error {comando} {numero}: {e}")
@@ -402,6 +477,9 @@ class CamaraDVRIP(CamaraBase):
                 self.lock_red.release()
 
         threading.Thread(target=_ejecutar, daemon=True).start()
+
+
+
 
     def ir_a_preset(self, numero):
         self._comando_preset_dvrip("GotoPreset", numero)
@@ -456,20 +534,9 @@ class CamaraDVRIP(CamaraBase):
                     pass
         self.procesos.clear()
 
-    def forzar_reconexion(self):
-        if not self.lock_red.acquire(blocking=False):
-            return
-        try:
-            self.conectada = False
-            self._detener_procesos_ffmpeg()
-            time.sleep(1)
-            threading.Thread(target=self._iniciar_dvrip, daemon=True).start()
-        finally:
-            self.lock_red.release()
 
-    def cerrar(self):
-        self.cerrar_base()
-        self._detener_procesos_ffmpeg()
+
+    def _cerrar_sockets_dvrip(self):
         for cam in list(self.camaras_dvrip.values()):
             try:
                 cam.stop_monitor()
@@ -483,9 +550,29 @@ class CamaraDVRIP(CamaraBase):
             except Exception:
                 pass
             self.cam_control = None
+
+
+    def forzar_reconexion(self):
+        if not self.lock_red.acquire(blocking=False):
+            return
+        try:
+            self.conectada = False
+            self._detener_procesos_ffmpeg()
+            self._cerrar_sockets_dvrip()
+            time.sleep(1)
+            threading.Thread(target=self._iniciar_dvrip, daemon=True).start()
+        finally:
+            self.lock_red.release()
+
+    
+    def cerrar(self):
+        self.cerrar_base()
+        self._detener_procesos_ffmpeg()
+        self._cerrar_sockets_dvrip()
         for log in list(self.logs.values()):
             try:
                 log.close()
             except Exception:
                 pass
         self.logs.clear()
+
